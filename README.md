@@ -22,6 +22,9 @@ The full write-up is in [`index.html`](index.html).
 4. **What kind of agents?**
    Mostly agents you build yourself, with the right skills, tools and application knowledge, and more and more autonomous agents. The engineer designs them, gives them context and guardrails, and reviews their work, like a tech lead with a team.
 
+5. **Is reviewing AI code and PRs the future job?**
+   Partly. AI writes the code, the engineer reviews it and opens a PR, and humans plus AI reviewers check it. The bigger value is around that: clear specs and architecture before, tests and CI that catch mistakes automatically, and ownership of what happens in production.
+
 ## The production agent harness
 
 There is no perfect agent that can do any task. A solid production harness has these layers:
