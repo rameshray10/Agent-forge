@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI and the software engineer</title>
+<meta name="description" content="Notes from a conversation with Claude on software careers in the AI era and how to build a production harness for AI agents.">
+<style>
+  :root {
+    --bg: #faf9f6; --fg: #1f1e1c; --muted: #6b6760; --accent: #b4532a;
+    --card: #ffffff; --line: #e6e2da;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1a1917; --fg: #ece9e3; --muted: #a29d94; --accent: #e08a5e; --card: #232220; --line: #35332f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+    font: 17px/1.65 Georgia, "Iowan Old Style", serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 16px 80px; }
+  header p { color: var(--muted); font-family: system-ui, sans-serif; font-size: 14px; margin: 4px 0 0; }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0; }
+  h2 { font-size: 22px; margin: 48px 0 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+  h3 { font-size: 17px; margin: 24px 0 6px; font-family: system-ui, sans-serif; color: var(--accent); }
+  .q { font-family: system-ui, sans-serif; font-size: 15px; color: var(--muted);
+    border-left: 3px solid var(--accent); padding: 4px 0 4px 14px; margin: 20px 0 10px; }
+  .q b { color: var(--fg); }
+  ul, ol { padding-left: 22px; }
+  li { margin: 6px 0; }
+  .layers { display: grid; gap: 12px; margin: 16px 0; }
+  .layer { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
+  .layer b { font-family: system-ui, sans-serif; }
+  .layer p { margin: 4px 0 0; }
+  footer { margin-top: 56px; color: var(--muted); font-family: system-ui, sans-serif; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>AI and the software engineer</h1>
+  <p>Notes from a voice conversation between Ramesh and Claude · December 2026</p>
+</header>
+
+<h2>1. Should I stay in software engineering?</h2>
+<p class="q"><b>Ramesh:</b> AI models can write code easily now. The future is software <em>engineering</em>: designing systems, building them, and setting up the harness around them. With AI phones and AI operating systems coming, should someone with years of experience and tech lead experience leave the profession?</p>
+<p><b>Claude:</b> Stay. Design, architecture and making sure the whole harness around software holds up is exactly where someone with tech lead experience already has a head start. As code gets cheaper to write, the people who know what to build and how to make it reliable become more valuable. Lean into system design, evaluating and steering AI-written code, and building on the new AI platforms rather than starting over in a new field.</p>
+
+<h2>2. If AI learns from every architect, how do humans survive?</h2>
+<p class="q"><b>Ramesh:</b> If millions of developers, architects and tech leads use AI and feed it their knowledge, it will know everything they know. How can a human survive in the industry?</p>
+<p><b>Claude:</b> First, a correction: Claude doesn't pool every user's conversations into one shared memory as it goes. But even as AI learns general patterns, humans keep the edge in:</p>
+<ul>
+  <li><b>Context</b>: knowing your company's real systems, constraints, people and politics.</li>
+  <li><b>Judgement</b>: making trade-offs with real budgets and real risks.</li>
+  <li><b>Accountability</b>: someone has to choose a design, defend it and answer for it when it breaks.</li>
+  <li><b>Trust</b>: clients and teams want an experienced person signing off.</li>
+</ul>
+<p>Companies won't hand responsibility for a critical system to a model alone. They'll want an experienced lead who uses AI well and owns the decision.</p>
+
+<h2>3. What if those people are replaced by AI agents?</h2>
+<p><b>Claude:</b> Some of that work will be automated, honestly. But businesses still need someone to decide what's worth building, sign off on risk and answer for the results. The safest path is to be <b>the person who directs the AI agents</b>, not the one competing with them.</p>
+
+<h2>4. What kind of agents?</h2>
+<p class="q"><b>Ramesh:</b> Agents with knowledge of the application, normal agents with good skills, or autonomous agents?</p>
+<p><b>Claude:</b> Mostly the agents you build yourself, with the right skills, tools and knowledge of your application, and more and more the autonomous ones that take a task and run with it. Your job is to design those agents, give them the right context and guardrails, and check their work, much like a tech lead does with a team today.</p>
+
+<h2>5. The production harness for an agent</h2>
+<p class="q"><b>Ramesh:</b> Give me a production-level agent with proper guardrails, protection, security and evals. How do I set up the harness?</p>
+<p>There is no perfect agent that does any task, but a solid production harness has these layers:</p>
+<div class="layers">
+  <div class="layer"><b>1. Clear scope</b><p>One well-defined job, a tight system prompt, and only the tools it truly needs, each with least-privilege permissions.</p></div>
+  <div class="layer"><b>2. Guardrails on both ends</b><p>Validate inputs (for example against prompt injection) and check outputs before anything risky happens. Require human approval for actions like payments or deleting data.</p></div>
+  <div class="layer"><b>3. Evals</b><p>A test set of real tasks with expected outcomes, run on every prompt or model change. Track success rate, cost and latency.</p></div>
+  <div class="layer"><b>4. Observability and limits</b><p>Log every step, tool call and decision so failures can be traced. Cap loops, spend and time.</p></div>
+  <div class="layer"><b>5. Security and rollout</b><p>Run in a sandbox, keep secrets out of the agent's context, and roll out gradually, starting with a small group of users.</p></div>
+  <div class="layer"><b>6. Memory with care</b><p>Short-term context for the task; store long-term only facts you've vetted.</p></div>
+  <div class="layer"><b>7. Fallbacks</b><p>When a tool fails or the agent is unsure, retry, escalate to a person, or stop safely rather than guess.</p></div>
+  <div class="layer"><b>8. Feedback loop</b><p>Review failures every week, turn them into new eval cases, and the agent keeps getting better.</p></div>
+</div>
+<h3>Is that enough? What a mature setup adds</h3>
+<ul>
+  <li><b>Versioning</b>: version prompts, tools and models so you can roll back.</li>
+  <li><b>Red-teaming</b>: attack the agent regularly to find weak spots before attackers do.</li>
+  <li><b>Cost control</b>: watch spend per task and per user closely.</li>
+  <li><b>Audit trails</b>: keep records of what the agent did and why, for compliance.</li>
+  <li><b>Production-driven evals</b>: keep growing the eval set from real failures.</li>
+</ul>
+
+<h2>Takeaway</h2>
+<p>Code is getting cheap; judgement, context and accountability are not. Become the engineer who designs, directs and safeguards AI agents.</p>
+
+<footer>Summarised from a conversation with Claude. The voice call had audio dropouts, so repeated answers have been merged.</footer>
+</main>
+</body>
+</html>
